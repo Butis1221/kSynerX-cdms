@@ -1,12 +1,10 @@
 package seeders
 
 import (
+	"app/database/factories"
 	"context"
 
 	laravel "go.laravel.com"
-
-	"app/database/factories"
-	"app/models"
 )
 
 var All = []laravel.Seeder{
@@ -14,12 +12,6 @@ var All = []laravel.Seeder{
 }
 
 func database(ctx context.Context) error {
-	// _, err := factories.User.CreateMany(ctx, 10)
-
-	_, err := factories.User.Create(ctx, func(user *models.User) {
-		user.Name = "Test User"
-		user.Email = "test@example.com"
-	})
-
+	_, err := factories.Product.CreateMany(ctx, 50)
 	return err
 }
